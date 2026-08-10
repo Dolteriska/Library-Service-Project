@@ -7,7 +7,7 @@ from books.models import Book
 from borrowings.models import Borrowing
 from django.db import transaction
 
-from telegram_bot.notifications import send_telegram_notification
+from borrowings.notifications import send_telegram_notification
 
 
 class BorrowingListSerializer(serializers.ModelSerializer):

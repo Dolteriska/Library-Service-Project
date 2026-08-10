@@ -42,7 +42,6 @@ INSTALLED_APPS = [
     "books",
     "users",
     "borrowings",
-    "telegram_bot",
 ]
 
 MIDDLEWARE = [
