@@ -135,9 +135,7 @@ CELERY_RESULT_BACKEND = CELERY_BROKER_URL
 CELERY_BEAT_SCHEDULE = {
     "check-overdue-borrowings-daily": {
         "task": "check_overdue_borrowings",
-        # "schedule": crontab(hour=9, minute=0), < for future. Current implementations is made for testing
-        "schedule": 60.0,
-
+        "schedule": crontab(hour=9, minute=0),
     },
 }
 
