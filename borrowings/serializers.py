@@ -7,6 +7,8 @@ from books.models import Book
 from borrowings.models import Borrowing
 from django.db import transaction
 
+from telegram_bot.notifications import send_telegram_notification
+
 
 class BorrowingListSerializer(serializers.ModelSerializer):
     book_id = serializers.IntegerField(source="book.id", read_only=True)
@@ -76,6 +78,16 @@ class BorrowingCreateSerializer(serializers.ModelSerializer):
             book.save(update_fields=["inventory"])
 
             borrowing = Borrowing.objects.create(**validated_data)
+
+        message = (
+            f"<b> New Borrowing Created!</b>\n\n"
+            f"<b>User:</b> {borrowing.user.email}\n"
+            f"<b>Book:</b> {borrowing.book.title}\n"
+            f"<b>Borrow Date:</b> {borrowing.borrow_date}\n"
+            f"<b>Expected Return:</b> {borrowing.expected_return_date}"
+        )
+
+        transaction.on_commit(lambda: send_telegram_notification(message))
 
         return borrowing
 
