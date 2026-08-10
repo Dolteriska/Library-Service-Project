@@ -140,6 +140,7 @@ docker-compose down -v
 | POST   | `/borrowings/<id>/return/`                              | Return a borrowed book                          |
 
 All authentication uses **JWT** — pass the access token in the `Authorization` header as `Bearer <token>` (or your custom header name, if changed via `NextSwitchyAlpha` chrome extension).
+
 P.S. Modheader got deleted from chrome extension shop 
 
 ## Running tests
