@@ -144,12 +144,13 @@ All authentication uses **JWT** — pass the access token in the `Authorization`
 P.S. Modheader got deleted from chrome extension shop 
 
 ## Running tests
+All tests are located in borrowings/tests.py file
 
 ```bash
 docker-compose exec web python manage.py test
 ```
 
-Test coverage report (if `coverage` is installed):
+Test coverage report:
 
 ```bash
 docker-compose exec web coverage run manage.py test
