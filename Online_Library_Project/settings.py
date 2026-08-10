@@ -42,6 +42,7 @@ INSTALLED_APPS = [
     "books",
     "users",
     "borrowings",
+    "telegram_bot",
 ]
 
 MIDDLEWARE = [
@@ -116,6 +117,10 @@ AUTH_PASSWORD_VALIDATORS = [
 ]
 
 AUTH_USER_MODEL = "users.User"
+
+TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
+
+
 # Internationalization
 # https://docs.djangoproject.com/en/6.0/topics/i18n/
 
