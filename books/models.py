@@ -1,5 +1,6 @@
 from django.db import models
 
+
 class Book(models.Model):
     class Cover(models.TextChoices):
         HARD = "HARD", "Hardcover"
@@ -9,7 +10,7 @@ class Book(models.Model):
     author = models.CharField(max_length=255)
     cover = models.CharField(
         max_length=4,
-        choices=Cover.choices, # type: ignore
+        choices=Cover.choices,  # type: ignore
     )
 
     inventory = models.PositiveIntegerField()

@@ -1,6 +1,7 @@
-from django.urls import path, include
-from rest_framework import routers
-from borrowings.views import ListCreateBorrowingView, RetrieveBorrowingView, ReturnBorrowingView
+from django.urls import path
+from borrowings.views import (ListCreateBorrowingView,
+                              RetrieveBorrowingView,
+                              ReturnBorrowingView)
 
 app_name = "borrowings"
 

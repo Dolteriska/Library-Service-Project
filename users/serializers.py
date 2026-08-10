@@ -5,6 +5,7 @@ from rest_framework.validators import UniqueValidator
 
 User = get_user_model()
 
+
 class RegisterSerializer(serializers.ModelSerializer):
     password = serializers.CharField(write_only=True, validators=[validate_password])
     email = serializers.EmailField(

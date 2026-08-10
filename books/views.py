@@ -1,12 +1,9 @@
-from django.shortcuts import render
-from rest_framework import viewsets, status
-from rest_framework.response import Response
+from rest_framework import viewsets
 from books.permissions import IsAdminOrReadOnly
 
 from books.serializers import (BookListSerializer,
-                         BookDetailSerializer)
+                               BookDetailSerializer)
 from books.models import Book
-
 
 
 class BookViewSet(viewsets.ModelViewSet):
@@ -18,5 +15,3 @@ class BookViewSet(viewsets.ModelViewSet):
         if self.action == "list":
             return BookListSerializer
         return BookDetailSerializer
-
-

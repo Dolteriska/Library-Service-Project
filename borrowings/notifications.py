@@ -1,6 +1,5 @@
 import os
 import requests
-from django.conf import settings
 
 
 def send_telegram_notification(message_text: str) -> bool:

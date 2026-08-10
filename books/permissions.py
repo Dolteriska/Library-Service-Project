@@ -1,8 +1,6 @@
 from rest_framework.permissions import BasePermission, SAFE_METHODS
 
 
-
-
 class IsAdminOrReadOnly(BasePermission):
     """
     Safe methods (GET, HEAD, OPTIONS) - available for everyone.

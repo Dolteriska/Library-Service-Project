@@ -15,7 +15,6 @@ from drf_spectacular.utils import (
 )
 
 
-
 @extend_schema_view(
     get=extend_schema(
         summary="List borrowings",
@@ -75,8 +74,6 @@ from drf_spectacular.utils import (
 class ListCreateBorrowingView(generics.ListCreateAPIView):
     queryset = Borrowing.objects.all()
 
-
-
     def get_serializer_class(self):
         if self.request.method == "POST":
             return BorrowingCreateSerializer
@@ -86,7 +83,6 @@ class ListCreateBorrowingView(generics.ListCreateAPIView):
         context = super().get_serializer_context()
         context["request"] = self.request
         return context
-
 
     def get_queryset(self):
         queryset = Borrowing.objects.select_related("user", "book")
@@ -125,7 +121,6 @@ class ReturnBorrowingView(generics.UpdateAPIView):
     serializer_class = BorrowingReturnSerializer
     http_method_names = ["post"]
 
-
     def get_object(self):
         obj = super().get_object()
 
@@ -138,4 +133,3 @@ class ReturnBorrowingView(generics.UpdateAPIView):
 
     def post(self, request, *args, **kwargs):
         return self.partial_update(request, *args, **kwargs)
-

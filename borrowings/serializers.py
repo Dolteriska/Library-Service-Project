@@ -24,11 +24,8 @@ class BorrowingListSerializer(serializers.ModelSerializer):
                   "user_id",
                   "is_active")
 
-
     def get_is_active(self, obj):
         return "True" if obj.actual_return_date is None else "returned"
-
-
 
 
 class BorrowingCreateSerializer(serializers.ModelSerializer):
@@ -41,13 +38,11 @@ class BorrowingCreateSerializer(serializers.ModelSerializer):
         model = Borrowing
         fields = ("id", "borrow_date", "expected_return_date", "book", "user")
 
-
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         request = self.context.get("request")
         if request and not request.user.is_superuser:
             self.fields.pop("user", None)
-
 
     def validate(self, attrs):
         request = self.context["request"]
@@ -91,6 +86,7 @@ class BorrowingCreateSerializer(serializers.ModelSerializer):
 
         return borrowing
 
+
 class BorrowingReturnSerializer(serializers.ModelSerializer):
 
     class Meta:
@@ -106,7 +102,6 @@ class BorrowingReturnSerializer(serializers.ModelSerializer):
             )
 
         return attrs
-
 
     def update(self, instance, validated_data):
         with transaction.atomic():
@@ -143,7 +138,6 @@ class BorrowingDetailSerializer(serializers.ModelSerializer):
                   "user_first_name",
                   "user_last_name",
                   "is_active")
-
 
     def get_is_active(self, obj):
         return "True" if obj.actual_return_date is None else "returned"
