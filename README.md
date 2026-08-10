@@ -45,8 +45,8 @@ Online_Library_Project/
 ### 1. Clone the repository
 
 ```bash
-git clone <https://github.com/Dolteriska/Library-Service-Project>
-cd <Library-Service-Project>
+git clone https://github.com/Dolteriska/Library-Service-Project
+cd Library-Service-Project
 ```
 
 ### 2. Create your `.env` file
