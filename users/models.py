@@ -3,11 +3,24 @@ from django.db import models
 
 
 class CustomUserManager(UserManager):
-    def create_superuser(self, username=None, email=None, password=None, **extra_fields):
+    def create_user(self, email=None, password=None, **extra_fields):
+        if not email:
+            raise ValueError("User must have an email address")
+        email = self.normalize_email(email)
+        extra_fields.setdefault("username", email)
+        user = self.model(email=email, **extra_fields)
+        user.set_password(password)
+        user.save(using=self._db)
+        return user
+
+    def create_superuser(self, email=None, password=None, **extra_fields):
+        extra_fields.setdefault("is_staff", True)
+        extra_fields.setdefault("is_superuser", True)
+
         if not email:
             raise ValueError("Superuser must have an email address")
-        username = username or email
-        return super().create_superuser(username, email, password, **extra_fields)
+
+        return self.create_user(email=email, password=password, **extra_fields)
 
 
 class User(AbstractUser):
